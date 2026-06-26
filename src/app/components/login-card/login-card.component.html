@@ -1,0 +1,16 @@
+<section class="login-card">
+  <h1>Online Classroom Portal</h1>
+  <p>Sign in to access classes, subjects, modules, tests, and assignments.</p>
+  <div class="form-field">
+    <label>Username</label>
+    <input kendoTextBox [(ngModel)]="username" name="username" />
+  </div>
+  <div class="form-field">
+    <label>Password</label>
+    <input kendoTextBox type="password" [(ngModel)]="password" name="password" />
+  </div>
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+  <button kendoButton type="button" (click)="submit()">Login</button>
+</section>

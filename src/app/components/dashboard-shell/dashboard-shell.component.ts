@@ -1,13 +1,22 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { KENDO_BUTTONS } from '@progress/kendo-angular-buttons';
-import { KENDO_LAYOUT } from '@progress/kendo-angular-layout';
-import { GridModule } from '@progress/kendo-angular-grid';
 import { AssignmentItem, Question, SchoolClass, TestItem, UserSummary, Subject, ModuleItem, AuthResponse } from '../../services/portal.service';
+import { GridColumnConfig, SummaryMetric } from '../../models/dashboard.models';
+import { DashboardHeaderComponent } from '../dashboard-header/dashboard-header.component';
+import { DashboardHeroComponent } from '../dashboard-hero/dashboard-hero.component';
+import { DataGridCardComponent } from '../data-grid-card/data-grid-card.component';
+import { RoleIntroComponent } from '../role-intro/role-intro.component';
+import { SummaryCardsComponent } from '../summary-cards/summary-cards.component';
 
 @Component({
   selector: 'app-dashboard-shell',
   standalone: true,
-  imports: [KENDO_BUTTONS, KENDO_LAYOUT, GridModule],
+  imports: [
+    DashboardHeaderComponent,
+    DashboardHeroComponent,
+    DataGridCardComponent,
+    RoleIntroComponent,
+    SummaryCardsComponent,
+  ],
   templateUrl: './dashboard-shell.component.html',
   styleUrl: './dashboard-shell.component.css',
 })
@@ -24,8 +33,68 @@ export class DashboardShellComponent {
 
   @Output() public logoutRequested = new EventEmitter<void>();
 
+  public readonly userColumns: GridColumnConfig[] = [
+    { field: 'id', title: 'ID', width: 70 },
+    { field: 'fullName', title: 'Name' },
+    { field: 'username', title: 'Username' },
+    { field: 'email', title: 'Email' },
+  ];
+
+  public readonly assessmentColumns: GridColumnConfig[] = [
+    { field: 'title', title: 'Assessment' },
+    { field: 'status', title: 'Status' },
+    { field: 'dueDate', title: 'Due Date' },
+  ];
+
+  public readonly classColumns: GridColumnConfig[] = [
+    { field: 'id', title: 'ID', width: 70 },
+    { field: 'name', title: 'Class' },
+    { field: 'section', title: 'Section' },
+    { field: 'teacherId', title: 'Teacher ID' },
+  ];
+
+  public readonly teacherClassColumns: GridColumnConfig[] = [
+    { field: 'id', title: 'ID', width: 70 },
+    { field: 'name', title: 'Class' },
+    { field: 'section', title: 'Section' },
+  ];
+
+  public readonly moduleColumns: GridColumnConfig[] = [
+    { field: 'id', title: 'ID', width: 70 },
+    { field: 'name', title: 'Module' },
+    { field: 'description', title: 'Description' },
+  ];
+
+  public readonly studentColumns: GridColumnConfig[] = [
+    { field: 'id', title: 'ID', width: 70 },
+    { field: 'fullName', title: 'Student' },
+    { field: 'email', title: 'Email' },
+  ];
+
+  public readonly assignmentColumns: GridColumnConfig[] = [
+    { field: 'title', title: 'Title' },
+    { field: 'description', title: 'Description' },
+    { field: 'status', title: 'Status' },
+    { field: 'dueDate', title: 'Due Date' },
+  ];
+
+  public readonly questionColumns: GridColumnConfig[] = [
+    { field: 'id', title: 'ID', width: 70 },
+    { field: 'text', title: 'Question' },
+    { field: 'questionType', title: 'Type' },
+    { field: 'difficulty', title: 'Difficulty' },
+  ];
+
   public hasRole(role: string): boolean {
     return this.authUser?.roles?.includes(role) ?? false;
+  }
+
+  public get summaryMetrics(): SummaryMetric[] {
+    return [
+      { label: 'Classes', value: this.classes.length },
+      { label: 'Subjects', value: this.subjects.length },
+      { label: 'Questions', value: this.questions.length },
+    ];
   }
 
   public get teacherClasses(): SchoolClass[] {
