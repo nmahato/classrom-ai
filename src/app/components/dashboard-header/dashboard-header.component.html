@@ -1,0 +1,20 @@
+<header>
+  <kendo-appbar class="app-header" themeColor="light">
+    <div class="app-header-inner">
+      <kendo-appbar-section>
+        <div class="app-logo" aria-label="Online Classroom Portal">
+          <strong>Classroom AI Portal</strong>
+        </div>
+      </kendo-appbar-section>
+
+      <kendo-appbar-spacer></kendo-appbar-spacer>
+
+      <kendo-appbar-section>
+        @if (authUser) {
+          <span class="user-pill">{{ authUser.fullName }} - {{ roleLabel }}</span>
+          <button kendoButton type="button" (click)="logout()">Logout</button>
+        }
+      </kendo-appbar-section>
+    </div>
+  </kendo-appbar>
+</header>

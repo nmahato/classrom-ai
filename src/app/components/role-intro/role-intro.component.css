@@ -1,0 +1,16 @@
+.role-card {
+  background: linear-gradient(135deg, #f7f9ff 0%, #eef3ff 100%);
+  border: 1px solid #dfe7ff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.role-card h2,
+.role-card p {
+  margin: 0;
+}
+
+.role-card p {
+  margin-top: 6px;
+  color: #51607a;
+}

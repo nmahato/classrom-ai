@@ -1,177 +1,21 @@
-<header>
-  <kendo-appbar class="app-header" themeColor="light">
-    <div class="app-header-inner">
-      <kendo-appbar-section>
-        <div class="app-logo" aria-label="Online Classroom Portal">
-          <strong>Classroom AI Portal</strong>
-        </div>
-      </kendo-appbar-section>
-
-      <kendo-appbar-spacer></kendo-appbar-spacer>
-
-      <kendo-appbar-section>
-        @if (authUser) {
-          <span class="user-pill">{{ authUser.fullName }} · {{ roleLabel }}</span>
-          <button kendoButton type="button" (click)="logout()">Logout</button>
-        }
-      </kendo-appbar-section>
-    </div>
-  </kendo-appbar>
-</header>
-
-<main class="page-main">
-  @if (!authUser) {
-    <section class="login-card">
-      <h1>Online Classroom Portal</h1>
-      <p>Sign in to access classes, subjects, modules, tests, and assignments.</p>
-      <div class="form-field">
-        <label>Username</label>
-        <input kendoTextBox [(ngModel)]="username" name="username" />
-      </div>
-      <div class="form-field">
-        <label>Password</label>
-        <input kendoTextBox type="password" [(ngModel)]="password" name="password" />
-      </div>
-      @if (errorMessage) {
-        <p class="error">{{ errorMessage }}</p>
-      }
-      <button kendoButton type="button" (click)="login()">Login</button>
-    </section>
-  } @else {
-    <section class="hero-section">
-      <h1>Welcome back, {{ authUser.fullName }}</h1>
-      <p>Role-based access to classes, modules, tests, and assignments.</p>
-    </section>
-
-    <section class="summary-grid">
-      <div class="summary-card">
-        <h2>Classes</h2>
-        <p class="summary-value">{{ classes.length }}</p>
-      </div>
-      <div class="summary-card">
-        <h2>Subjects</h2>
-        <p class="summary-value">{{ subjects.length }}</p>
-      </div>
-      <div class="summary-card">
-        <h2>Questions</h2>
-        <p class="summary-value">{{ questions.length }}</p>
-      </div>
-    </section>
-
-    @if (hasRole('Admin')) {
-      <section class="role-section">
-        <div class="role-card">
-          <h2>Admin Command Center</h2>
-          <p>Monitor classrooms, assess progress, and manage the active user list.</p>
-        </div>
-        <div class="grid-card">
-          <h3>Users</h3>
-          <kendo-grid [data]="users" [pageable]="true" [pageSize]="5" [sortable]="true">
-            <kendo-grid-column field="id" title="ID" [width]="70"></kendo-grid-column>
-            <kendo-grid-column field="fullName" title="Name"></kendo-grid-column>
-            <kendo-grid-column field="username" title="Username"></kendo-grid-column>
-            <kendo-grid-column field="email" title="Email"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-        <div class="grid-card">
-          <h3>Upcoming Assessments</h3>
-          <kendo-grid [data]="upcomingTests" [pageable]="true" [pageSize]="5" [sortable]="true">
-            <kendo-grid-column field="title" title="Test"></kendo-grid-column>
-            <kendo-grid-column field="status" title="Status"></kendo-grid-column>
-            <kendo-grid-column field="dueDate" title="Due Date"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-      </section>
-    }
-
-    @if (hasRole('Teacher')) {
-      <section class="role-section">
-        <div class="role-card">
-          <h2>Teacher Workspace</h2>
-          <p>See the classes you lead, the modules you teach, and the assessments in progress.</p>
-        </div>
-        <div class="grid-card">
-          <h3>Assigned Classes</h3>
-          <kendo-grid [data]="teacherClasses" [pageable]="true" [pageSize]="5" [sortable]="true">
-            <kendo-grid-column field="id" title="ID" [width]="70"></kendo-grid-column>
-            <kendo-grid-column field="name" title="Class"></kendo-grid-column>
-            <kendo-grid-column field="section" title="Section"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-        <div class="grid-card">
-          <h3>Teaching Modules</h3>
-          <kendo-grid [data]="modules" [pageable]="true" [pageSize]="5" [sortable]="true">
-            <kendo-grid-column field="id" title="ID" [width]="70"></kendo-grid-column>
-            <kendo-grid-column field="name" title="Module"></kendo-grid-column>
-            <kendo-grid-column field="description" title="Description"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-      </section>
-    }
-
-    @if (hasRole('Parent')) {
-      <section class="role-section">
-        <div class="role-card">
-          <h2>Parent Overview</h2>
-          <p>Track student progress, upcoming assessments, and classroom activity in one place.</p>
-        </div>
-        <div class="grid-card">
-          <h3>Students</h3>
-          <kendo-grid [data]="studentUsers" [pageable]="true" [pageSize]="5" [sortable]="true">
-            <kendo-grid-column field="id" title="ID" [width]="70"></kendo-grid-column>
-            <kendo-grid-column field="fullName" title="Student"></kendo-grid-column>
-            <kendo-grid-column field="email" title="Email"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-        <div class="grid-card">
-          <h3>Upcoming Assessments</h3>
-          <kendo-grid [data]="upcomingTests" [pageable]="true" [pageSize]="5" [sortable]="true">
-            <kendo-grid-column field="title" title="Assessment"></kendo-grid-column>
-            <kendo-grid-column field="status" title="Status"></kendo-grid-column>
-            <kendo-grid-column field="dueDate" title="Due Date"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-      </section>
-    }
-
-    <section class="grid-section">
-      <div class="grid-card">
-        <h2>Classroom Overview</h2>
-        <kendo-grid [data]="classes" [pageable]="true" [pageSize]="5" [sortable]="true">
-          <kendo-grid-column field="id" title="ID" [width]="70"></kendo-grid-column>
-          <kendo-grid-column field="name" title="Class"></kendo-grid-column>
-          <kendo-grid-column field="section" title="Section"></kendo-grid-column>
-          <kendo-grid-column field="teacherId" title="Teacher ID"></kendo-grid-column>
-        </kendo-grid>
-      </div>
-    </section>
-
-    @if (hasRole('Student')) {
-      <section class="grid-section">
-        <div class="grid-card">
-          <h2>Pending Tests and Assignments</h2>
-          <kendo-grid [data]="assignments" [pageable]="true" [pageSize]="5" [sortable]="true">
-            <kendo-grid-column field="title" title="Title"></kendo-grid-column>
-            <kendo-grid-column field="description" title="Description"></kendo-grid-column>
-            <kendo-grid-column field="status" title="Status"></kendo-grid-column>
-            <kendo-grid-column field="dueDate" title="Due Date"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-      </section>
-    }
-
-    @if (hasRole('Admin') || hasRole('Teacher')) {
-      <section class="grid-section">
-        <div class="grid-card">
-          <h2>Question Bank</h2>
-          <kendo-grid [data]="questions" [pageable]="true" [pageSize]="8" [sortable]="true">
-            <kendo-grid-column field="id" title="ID" [width]="70"></kendo-grid-column>
-            <kendo-grid-column field="text" title="Question"></kendo-grid-column>
-            <kendo-grid-column field="questionType" title="Type"></kendo-grid-column>
-            <kendo-grid-column field="difficulty" title="Difficulty"></kendo-grid-column>
-          </kendo-grid>
-        </div>
-      </section>
-    }
-  }
-</main>
+@if (!authUser) {
+  <app-login-card
+    [username]="username"
+    [password]="password"
+    [errorMessage]="errorMessage"
+    (loginRequested)="handleLogin($event)"
+  ></app-login-card>
+} @else {
+  <app-dashboard-shell
+    [authUser]="authUser"
+    [classes]="classes"
+    [subjects]="subjects"
+    [modules]="modules"
+    [questions]="questions"
+    [tests]="tests"
+    [assignments]="assignments"
+    [users]="users"
+    [roleLabel]="roleLabel"
+    (logoutRequested)="logout()"
+  ></app-dashboard-shell>
+}

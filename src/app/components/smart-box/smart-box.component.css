@@ -1,0 +1,23 @@
+.smart-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5f8ff 0%, #eef6ff 100%);
+  border: 1px solid #dce9ff;
+}
+
+.smart-box-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4b67c5;
+}
+
+.smart-box p {
+  margin: 0;
+  color: #41526b;
+}

@@ -1,0 +1,16 @@
+.app-header-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.app-logo {
+  font-size: 18px;
+}
+
+.user-pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f3f6ff;
+  margin-right: 10px;
+}

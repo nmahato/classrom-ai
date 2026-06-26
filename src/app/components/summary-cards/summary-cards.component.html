@@ -1,0 +1,8 @@
+<section class="summary-grid">
+  @for (metric of metrics; track metric.label) {
+    <div class="summary-card">
+      <h2>{{ metric.label }}</h2>
+      <p class="summary-value">{{ metric.value }}</p>
+    </div>
+  }
+</section>

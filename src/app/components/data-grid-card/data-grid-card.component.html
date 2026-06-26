@@ -1,0 +1,13 @@
+<div class="grid-card">
+  <app-smart-box [message]="smartMessage"></app-smart-box>
+  <h2>{{ title }}</h2>
+  <kendo-grid [data]="data" [pageable]="true" [pageSize]="pageSize" [sortable]="true">
+    @for (column of columns; track column.field) {
+      <kendo-grid-column
+        [field]="column.field"
+        [title]="column.title"
+        [width]="column.width"
+      ></kendo-grid-column>
+    }
+  </kendo-grid>
+</div>

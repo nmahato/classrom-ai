@@ -1,0 +1,16 @@
+.grid-card {
+  background: var(--kendo-color-app-surface);
+  border: 1px solid var(--kendo-color-border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.grid-card h2 {
+  margin-top: 0;
+}
+
+kendo-grid {
+  border-radius: 12px;
+  overflow: hidden;
+}
